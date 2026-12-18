@@ -26,3 +26,6 @@ server/.agents/
 server/.claude/
 server/.devin/
 server/.cursor/
+
+# Generated Prisma Client
+server/src/generated/
