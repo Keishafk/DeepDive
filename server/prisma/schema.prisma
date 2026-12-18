@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum LocationAccuracy {
+  EXACT
+  APPROXIMATE
+  REGION
+}
+
+enum ResourceSpawnType {
+  PICKUP
+  DEPOSIT
+  AREA
+}
+
+enum LocationCategory {
+  LIFEPOD
+  WRECK
+  LANDMARK
+  OTHER
+}
+
+model Biome {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(100)
+  description String?
+  minDepth    Int?
+  maxDepth    Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  resourceSpawns  ResourceSpawn[]
+  creatureHabitats CreatureHabitat[]
+  locations       Location[]
+}
+
+model Resource {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(150)
+  description String?
+  category    String   @db.VarChar(100)
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  spawns ResourceSpawn[]
+}
+
+model ResourceSpawn {
+  id        Int               @id @default(autoincrement())
+  resourceId Int
+  biomeId   Int?
+  sourceId  Int?
+  x         Float?
+  y         Float?
+  z         Float?
+  spawnType ResourceSpawnType
+  accuracy  LocationAccuracy
+  notes     String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  resource Resource    @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  biome    Biome?      @relation(fields: [biomeId], references: [id], onDelete: SetNull)
+  source   DataSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([resourceId])
+  @@index([biomeId])
+  @@index([sourceId])
+  @@index([accuracy])
+}
+
+model Creature {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(150)
+  description String?
+  category    String   @db.VarChar(100)
+  dangerLevel String?  @db.VarChar(30)
+  behavior    String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  habitats CreatureHabitat[]
+}
+
+model CreatureHabitat {
+  id        Int               @id @default(autoincrement())
+  creatureId Int
+  biomeId   Int?
+  sourceId  Int?
+  x         Float?
+  y         Float?
+  z         Float?
+  minDepth  Int?
+  maxDepth  Int?
+  accuracy  LocationAccuracy
+  notes     String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  creature Creature    @relation(fields: [creatureId], references: [id], onDelete: Cascade)
+  biome    Biome?      @relation(fields: [biomeId], references: [id], onDelete: SetNull)
+  source   DataSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([creatureId])
+  @@index([biomeId])
+  @@index([sourceId])
+  @@index([accuracy])
+}
+
+model Location {
+  id          Int              @id @default(autoincrement())
+  name        String           @db.VarChar(150)
+  description String?
+  category    LocationCategory
+  biomeId     Int?
+  sourceId    Int?
+  x           Float?
+  y           Float?
+  z           Float?
+  depth       Int?
+  accuracy    LocationAccuracy
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  biome  Biome?      @relation(fields: [biomeId], references: [id], onDelete: SetNull)
+  source DataSource? @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+
+  @@index([name])
+  @@index([category])
+  @@index([biomeId])
+  @@index([sourceId])
+  @@index([accuracy])
+}
+
+model DataSource {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(150)
+  url         String?
+  description String?
+  accessedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  resourceSpawns   ResourceSpawn[]
+  creatureHabitats CreatureHabitat[]
+  locations        Location[]
+}
