@@ -5,7 +5,7 @@
   "description": "Deep Dive backend API",
   "main": "src/server.js",
   "scripts": {
-    "dev": "nodemon src/server.js",
+    "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "test": "node --test"
   },
@@ -22,7 +22,13 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14",
     "prisma": "7.10.1"
+  },
+  "overrides": {
+    "effect": "3.22.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
   }
 }
