@@ -1,11 +1,11 @@
 # SYSTEM DESIGN
 ## Deep Dive
 
-**Project Name:** Deep Dive  
-**Target Game:** Original Subnautica  
-**System Architecture:** Client-Server Architecture  
-**Database:** PostgreSQL  
-**ORM:** Prisma  
+**Project Name:** Deep Dive
+**Target Game:** Original Subnautica
+**System Architecture:** Client-Server Architecture
+**Database:** PostgreSQL
+**ORM:** Prisma
 **API Architecture:** REST
 
 ---
@@ -559,5 +559,5 @@ These questions will be resolved through reference data verification and impleme
 
 ---
 
-**Document Status:** Initial System Design  
+**Document Status:** Initial System Design
 **Project:** Deep Dive
