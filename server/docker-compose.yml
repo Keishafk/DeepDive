@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: deep_dive
+    ports:
+      - "5433:5432"
+    volumes:
+      - deep_dive_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d deep_dive"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  deep_dive_postgres_data:
